@@ -5,6 +5,7 @@ from main import build_market_snapshot
 
 
 app = Dash(__name__)
+app.title = "MarketPulse"
 snapshot = build_market_snapshot()               # built once, when the dashboard starts
 
 provider = snapshot["provider"]
