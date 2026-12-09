@@ -10,7 +10,10 @@ Live connectivity: not demonstrated
 
 ## Market instruments
 
-<!-- Checker: canonical ticker / Bloomberg identifier table (Part 8) -->
+| Role | Canonical ticker | Bloomberg identifier |
+|---|---|---|
+| Instrument | AAPL | AAPL US Equity |
+| Benchmark | SP500 | SPX Index |
 
 ## Field mapping
 
