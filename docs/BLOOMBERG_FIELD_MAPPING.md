@@ -35,4 +35,17 @@ Note: observation_date, open_value, high_value, low_value, close_value and volum
 
 ## TD10 handoff
 
-<!-- Integrator: filled at the end of TD09 (Part 9) -->
+- Access mode: APPROVED_SAMPLE
+- Instrument identifier: AAPL US Equity → canonical ticker AAPL
+- Benchmark identifier: SPX Index → canonical ticker SP500
+- Date representation: string `YYYY-MM-DD`, no conversion needed
+- Input structure: JSON object, list `series`, each with a list `observations`
+- Missing fields: none
+- Special normalization notes:
+  - select the series by `provider_identifier`;
+  - check that the series `canonical_ticker` matches the requested ticker;
+  - convert `open/high/low/close` to `float` and `volume` to `int`;
+  - benchmark volume is `0` (an index has no traded volume): keep it, do not use it in analytics;
+  - both series share the same 21 dates, but `align_series()` must still be used.
+- Expected canonical reference: `data/sample/bloomberg_reference_expected.json`
+  (42 rows: 21 AAPL followed by 21 SP500)
