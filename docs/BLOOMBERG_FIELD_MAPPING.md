@@ -5,7 +5,7 @@
 APPROVED_SAMPLE
 
 Source: data/sample/bloomberg_reference_sample.json
-Reference: labs/10_BLOOMBERG_INSTRUCTOR_REFERENCE.md
+Reference: labs/10_BLOOMBERG_INSTRUCTOR_REFERENCE.md (instructor starter repository, not copied into this team repository)
 Live connectivity: not demonstrated
 
 ## Market instruments
