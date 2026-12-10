@@ -124,6 +124,37 @@ Open the URL printed by Dash (`http://127.0.0.1:8050/`). Stop the server with `C
 - **Bloomberg LIVE** requires the instructor-approved Bloomberg environment (ESILV Bloomberg room). It is not part of this release.
 - The Yahoo provider needs internet access. It is not called by the final release.
 
+## Continuous integration
+
+Two GitHub Actions workflows protect the project:
+
+| Workflow | Runs on | Jobs |
+|---|---|---|
+| `.github/workflows/ci.yml` | every push on a branch and every pull request | `lint` (ruff check + ruff format --check), then `test` (pytest) |
+| `.github/workflows/release.yml` | every merge into `main` | reruns `ci.yml`, then `version` and `tag` |
+
+- `main` is protected: a pull request can only be merged when `lint` and `test` are green.
+- Pull requests are merged with **Squash and merge**, so the PR title becomes the commit message on `main`. Titles follow Conventional Commits.
+- `scripts/next_version.sh` reads the commit messages since the last tag and computes the next SemVer version:
+
+| Title starts with | Version change | Example |
+|---|---|---|
+| `fix:` | PATCH | `v0.2.0` → `v0.2.1` |
+| `feat:` | MINOR | `v0.1.0` → `v0.2.0` |
+| `feat!:` or `BREAKING CHANGE` | MAJOR | `v0.2.1` → `v1.0.0` |
+| `docs:`, `test:`, `ci:`, `chore:` | none | no tag |
+
+The `tag` job then pushes an annotated tag created by `github-actions[bot]`.
+
+Run the same checks locally before pushing:
+
+```text
+python -m pip install -r requirements.txt
+ruff check .
+ruff format --check .
+pytest -q
+```
+
 ## Team
 
 | Member | GitHub |
