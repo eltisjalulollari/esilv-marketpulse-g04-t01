@@ -1,6 +1,11 @@
 import pytest
 
-from analytics import align_series, calculate_base_100, calculate_period_return
+from analytics import (
+    align_series,
+    calculate_average_close,
+    calculate_base_100,
+    calculate_period_return,
+)
 
 
 def make_prices(closes, ticker="AAPL"):
@@ -33,3 +38,7 @@ def test_align_series_no_common_dates():
 def test_period_return_empty_list_raises():
     with pytest.raises(IndexError):
         calculate_period_return([])
+
+
+def test_average_close():
+    assert calculate_average_close(make_prices([10.0, 20.0, 30.0])) == pytest.approx(20.0)
