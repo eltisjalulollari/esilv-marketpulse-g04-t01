@@ -7,6 +7,7 @@ from analytics import (
     calculate_period_return,
 )
 
+
 def make_prices(closes, ticker="AAPL"):
     return [
         {"date": f"2024-01-0{i + 1}", "ticker": ticker, "close": close}

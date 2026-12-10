@@ -44,6 +44,7 @@ def calculate_relative_performance(
 ):
     return instrument_return - benchmark_return
 
+
 def calculate_average_close(prices):
     closes = [row["close"] for row in prices]
     return sum(closes) / len(closes)
