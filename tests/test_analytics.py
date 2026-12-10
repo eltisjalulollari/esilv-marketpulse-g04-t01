@@ -16,6 +16,10 @@ def test_base_100_starts_at_100():
     assert len(result) == 3
 
 
+def test_base_100_empty_list_returns_empty():
+    assert calculate_base_100([]) == []
+
+
 def test_period_return_known_value():
     assert calculate_period_return(make_prices([100.0, 110.0])) == pytest.approx(10.0)
 
