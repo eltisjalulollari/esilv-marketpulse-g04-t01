@@ -19,3 +19,7 @@ venv/
 # Generated data
 data/raw/
 data/processed/
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/

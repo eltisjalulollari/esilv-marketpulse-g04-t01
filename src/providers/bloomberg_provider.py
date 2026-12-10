@@ -9,6 +9,7 @@ BLOOMBERG_IDENTIFIERS = {
 }
 REFERENCE_SAMPLE = Path("data/sample/bloomberg_reference_sample.json")
 
+
 def load_bloomberg_reference_sample(path=REFERENCE_SAMPLE):
     with open(path, encoding="utf-8") as file:
         return json.load(file)
@@ -19,6 +20,7 @@ def find_reference_series(payload, provider_identifier):
         if series["provider_identifier"] == provider_identifier:
             return series
     raise ValueError(f"Approved Bloomberg-stage series not found: {provider_identifier}")
+
 
 def normalize_reference_series(series):
     # Teaching wrapper keys -> canonical keys. NOT Bloomberg field mnemonics.
@@ -35,13 +37,15 @@ def normalize_reference_series(series):
         for obs in series["observations"]
     ]
 
+
 # ---- LIVE path: body supplied or demonstrated by the instructor ----
 def fetch_raw_bloomberg_history(identifier, start_date, end_date):
-    raise NotImplementedError   # never replace with a guessed internet package
+    raise NotImplementedError  # never replace with a guessed internet package
 
 
-def normalize_bloomberg_history(raw_data, canonical_ticker):
-    ...   # use ONLY the field names recorded in docs/BLOOMBERG_FIELD_MAPPING.md
+def normalize_bloomberg_history(
+    raw_data, canonical_ticker
+): ...  # use ONLY the field names recorded in docs/BLOOMBERG_FIELD_MAPPING.md
 
 
 # ---- Public entry point ----
